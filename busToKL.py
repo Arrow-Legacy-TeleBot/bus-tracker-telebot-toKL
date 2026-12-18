@@ -16,6 +16,8 @@ import threading
 from collections import OrderedDict
 import requests
 
+from database import get_session, create_session, update_session
+
 # ─── LOGGING SETUP ────────────────────────────────────────────────────────────
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -127,6 +129,7 @@ WEBHOOK_PATH = f"/{WEBHOOK_TOKEN}"
 WEBHOOK_URL = os.getenv("WEBHOOK_URL") + WEBHOOK_PATH  # set this in your environment, e.g. https://your-app-name.onrender.com/<token>
 
 # Store user sessions in memory (for a live bot, consider a DB)
+# 18 DEC 2026 - CONSIDERING TO CHANGE TO SUPABASE
 user_sessions = {}
 # Cache the headers for optimization
 HEADER_CACHE = {}
